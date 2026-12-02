@@ -936,8 +936,7 @@ body[class*="tag-groups-settings"] .pp-version-notice-bold-purple-button:hover {
 }
 
 #tg_message_container:focus {
-  outline: 2px solid #2271b1;
-  outline-offset: 2px;
+  outline: none;
 }
 
 /* Help icons rendered as buttons */
