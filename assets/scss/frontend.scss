@@ -14,6 +14,8 @@
 @use 'search-panel';
 /* Tag styles (tag_style attribute). Also imported by the Tabs and Accordion blocks for the editor preview. */
 @use 'tag-styles';
+/* Explicit text-case preferences for term labels and group headings. */
+@use 'text-case';
 
 .tag-groups-tag-list h3,
 .tag-groups-alphabetical-index h3 {

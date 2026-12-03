@@ -90,6 +90,29 @@ if (!class_exists('TagGroups_Shortcode_Common')) {
                 
                 $this->attributes->{$key} = $value;
             }
+
+            $text_case_class = $this->get_text_case_class();
+            if ('' !== $text_case_class) {
+                foreach (array( 'div_class', 'table_class' ) as $class_attribute) {
+                    if (property_exists($this->attributes, $class_attribute)) {
+                        $this->attributes->{$class_attribute} = trim((string) $this->attributes->{$class_attribute} . ' ' . $text_case_class);
+                    }
+                }
+            }
+        }
+
+        /**
+         * Class for an explicit presentation preference; Default adds no override.
+         *
+         * @return string
+         */
+        public function get_text_case_class()
+        {
+            if (!isset($this->attributes->letter_case) || !in_array($this->attributes->letter_case, array( 'uppercase', 'lowercase' ), true)) {
+                return '';
+            }
+
+            return 'tag-groups-letter-case-' . $this->attributes->letter_case;
         }
         
         /**
@@ -571,6 +594,23 @@ if (!class_exists('TagGroups_Shortcode_Common')) {
         }
         
         /**
+         * Format an alphabet label without changing the keys used to group terms.
+         *
+         * @param string $letter Letter to display.
+         * @param string $default_case Case used by this display when no preference is set.
+         * @return string
+         */
+        public function get_alphabet_letter_label($letter, $default_case = 'uppercase')
+        {
+            $letter_case = isset($this->attributes->letter_case) ? $this->attributes->letter_case : $default_case;
+            if (!in_array($letter_case, array( 'uppercase', 'lowercase' ), true)) {
+                $letter_case = $default_case;
+            }
+
+            return 'lowercase' === $letter_case ? mb_strtolower($letter) : mb_strtoupper($letter);
+        }
+
+        /**
          * Extract the first letters of the tags
          *
          * @return void
@@ -857,7 +897,8 @@ if (!class_exists('TagGroups_Shortcode_Common')) {
             $input_id = $target_id . '-search';
             $popular = isset($this->attributes->search_panel_popular) ? max(0, (int) $this->attributes->search_panel_popular) : 8;
 
-            $html = '<div class="tag-groups-search-panel" data-target="' . esc_attr($target_id) . '" data-popular="' . $popular . '">';
+            $panel_class = trim('tag-groups-search-panel ' . $this->get_text_case_class());
+            $html = '<div class="' . esc_attr($panel_class) . '" data-target="' . esc_attr($target_id) . '" data-popular="' . $popular . '">';
             $html .= '<label class="tag-groups-search-label" for="' . esc_attr($input_id) . '">' . esc_html__('Search tags', 'tag-groups') . '</label>';
             $html .= '<input type="search" id="' . esc_attr($input_id) . '" class="tag-groups-search-input" autocomplete="off" placeholder="' . esc_attr__('Type to find a tag', 'tag-groups') . '">';
             $html .= '<div class="tag-groups-search-section tag-groups-search-matches" aria-live="polite" hidden>';

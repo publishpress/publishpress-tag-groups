@@ -1,0 +1,21 @@
+/* Only explicit preferences override the display's original styling. */
+@each $case in uppercase, lowercase {
+  .tag-groups-letter-case-#{$case} {
+    .tag-groups-label,
+    .tag-groups-search-chip,
+    .tag-groups-accordion-toggle,
+    .cm-shuffle-box-button,
+    th,
+    &.ui-tabs .ui-tabs-nav li > a,
+    &.ui-tabs .ui-tabs-nav li > span,
+    > h1, > h2, > h3, > h4, > h5, > h6,
+    > .tag-groups-keep-together > h1,
+    > .tag-groups-keep-together > h2,
+    > .tag-groups-keep-together > h3,
+    > .tag-groups-keep-together > h4,
+    > .tag-groups-keep-together > h5,
+    > .tag-groups-keep-together > h6 {
+      text-transform: $case;
+    }
+  }
+}

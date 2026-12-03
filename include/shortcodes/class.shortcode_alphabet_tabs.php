@@ -92,6 +92,11 @@ if (! class_exists('TagGroups_Shortcode_Alphabet_Tabs')) {
         'type' => 'string',
         'default' => '',
         ),
+        'letter_case'     => array(
+        'type' => 'string',
+        'enum' => array( 'default', 'uppercase', 'lowercase' ),
+        'default' => 'default',
+        ),
         'include_letters' => array(
         'type' => 'string',
         'default' => '',
@@ -216,6 +221,7 @@ if (! class_exists('TagGroups_Shortcode_Alphabet_Tabs')) {
             'hide_empty' => true,
             'ignore_accents' => false,
             'include' => '',
+            'letter_case'     => 'default',
             'include_letters' => '',
             'include_terms' => '',
             'largest' => 22,
@@ -345,9 +351,9 @@ if (! class_exists('TagGroups_Shortcode_Alphabet_Tabs')) {
             $i = 0;
             foreach ($this->attributes->alphabet as $letter) {
             /**
-                      * Convert to upper case only now; otherwise ß would become SS and affect all cases with S
+                      * Format the label only after grouping, so case conversion cannot change the letter keys
                       */
-                  $this->html_tabs[ $i ] = '<li data-letter="' . htmlentities(mb_strtolower($letter), ENT_QUOTES, "UTF-8") . '"><a href="#tabs-1' . $i . '" >' . htmlentities(mb_strtolower($letter), ENT_QUOTES, "UTF-8") . '</a></li>';
+                  $this->html_tabs[ $i ] = '<li data-letter="' . htmlentities(mb_strtolower($letter), ENT_QUOTES, "UTF-8") . '"><a href="#tabs-1' . $i . '" >' . htmlentities($this->get_alphabet_letter_label($letter, 'lowercase'), ENT_QUOTES, "UTF-8") . '</a></li>';
                 $i++;
             }
         }
@@ -473,7 +479,7 @@ if (! class_exists('TagGroups_Shortcode_Alphabet_Tabs')) {
                     unset($this->html_tags[ $i ]);
                     if (! empty($this->attributes->letter_strip)) {
                         // keep the letter visible but without a link, so jQuery UI does not turn it into a tab
-                        $this->html_tabs[ $i ] = '<li class="tag-groups-letter-empty" role="presentation"><span aria-hidden="true">' . htmlentities(mb_strtolower($letter), ENT_QUOTES, "UTF-8") . '</span></li>';
+                        $this->html_tabs[ $i ] = '<li class="tag-groups-letter-empty" role="presentation"><span aria-hidden="true">' . htmlentities($this->get_alphabet_letter_label($letter, 'lowercase'), ENT_QUOTES, "UTF-8") . '</span></li>';
                     } else {
                         unset($this->html_tabs[ $i ]);
                     }
