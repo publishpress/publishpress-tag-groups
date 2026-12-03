@@ -17,6 +17,13 @@
 .chatty-mango-inspector-control .Select-menu-outer {
   z-index: 99999;
 }
+
+/* The select control provides the focus indicator, not its internal search input. */
+.chatty-mango-inspector-control .tag-groups-select input[type="text"]:focus {
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
 .chatty-mango-inspector-control .tag-groups-select {
   margin-bottom: 16px;
 }
