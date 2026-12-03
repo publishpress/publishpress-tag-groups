@@ -38,7 +38,7 @@ if (!class_exists('TagGroups_Image_Field')) {
          */
         public static function register($taxonomy)
         {
-            if (!TagGroups_Options::get_option('tag_group_enable_images', 1)) {
+            if (!TagGroups_Options::get_option('tag_group_enable_images', 0)) {
                 return;
             }
 
@@ -107,7 +107,7 @@ if (!class_exists('TagGroups_Image_Field')) {
          */
         public static function save($term_id)
         {
-            if (!TagGroups_Options::get_option('tag_group_enable_images', 1)) {
+            if (!TagGroups_Options::get_option('tag_group_enable_images', 0)) {
                 return;
             }
 

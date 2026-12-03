@@ -97,8 +97,8 @@ if (!class_exists('TagGroups_Settings')) {
             $enabled_taxonomies = TagGroups_Taxonomy::get_enabled_taxonomies();
             $public_taxonomies = TagGroups_Taxonomy::get_public_taxonomies();
             $tag_group_enable_groups = TagGroups_Options::get_option('tag_group_enable_groups', 1);
-            $tag_group_enable_icons = TagGroups_Options::get_option('tag_group_enable_icons', 1);
-            $tag_group_enable_images = TagGroups_Options::get_option('tag_group_enable_images', 1);
+            $tag_group_enable_icons = TagGroups_Options::get_option('tag_group_enable_icons', 0);
+            $tag_group_enable_images = TagGroups_Options::get_option('tag_group_enable_images', 0);
             self::add_header();
             $html = '';
             self::add_settings_help();

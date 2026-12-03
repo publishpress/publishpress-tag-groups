@@ -33,7 +33,7 @@ if (!class_exists('TagGroups_Icon_Field')) {
          */
         public static function register($taxonomy)
         {
-            if (!TagGroups_Options::get_option('tag_group_enable_icons', 1)) {
+            if (!TagGroups_Options::get_option('tag_group_enable_icons', 0)) {
                 return;
             }
 
@@ -77,7 +77,7 @@ if (!class_exists('TagGroups_Icon_Field')) {
          */
         public static function save($term_id)
         {
-            if (!TagGroups_Options::get_option('tag_group_enable_icons', 1)) {
+            if (!TagGroups_Options::get_option('tag_group_enable_icons', 0)) {
                 return;
             }
 
