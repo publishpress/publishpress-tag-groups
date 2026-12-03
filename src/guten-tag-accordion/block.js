@@ -828,8 +828,8 @@ class tagGroupsAccordionCloudParameters extends Component {
 
           <PanelBody title={__('Advanced Styling')} initialOpen={false}>
             <ToggleControl
-              label={__('Show tag icons')}
-              help={__('Icons are chosen on the Edit Tag screen.')}
+              label={__('Show term icons', 'tag-groups')}
+              help={__('Choose icons when adding or editing terms.', 'tag-groups')}
               checked={!!show_icons}
               onChange={(checked) => setAttributes({ show_icons: checked ? 1 : 0 })}
               />

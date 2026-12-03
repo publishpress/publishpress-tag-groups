@@ -114,7 +114,7 @@ if (!class_exists('TagGroups_Icon_Field')) {
             echo '<button type="button" class="button tag-groups-icon-open" aria-haspopup="dialog" aria-controls="' . esc_attr($dialog_id) . '">' . ( '' === $current ? esc_html__('Choose icon', 'tag-groups') : esc_html__('Change icon', 'tag-groups') ) . '</button>';
             echo '<button type="button" class="button-link tag-groups-icon-clear"' . ( '' === $current ? ' hidden' : '' ) . '>' . esc_html__('Remove icon', 'tag-groups') . '</button>';
             echo '</div>';
-            echo '<p class="description">' . esc_html__('Shown before the tag name in tag clouds that have "Show tag icons" turned on.', 'tag-groups') . '</p>';
+            echo '<p class="description">' . esc_html__('Shown before term names in displays with "Show term icons" enabled.', 'tag-groups') . '</p>';
             echo '<dialog class="tag-groups-icon-dialog" id="' . esc_attr($dialog_id) . '" aria-labelledby="' . esc_attr($dialog_id . '-title') . '">';
             echo '<div class="tag-groups-icon-dialog-header">';
             echo '<h2 id="' . esc_attr($dialog_id . '-title') . '">' . esc_html__('Choose icon', 'tag-groups') . '</h2>';

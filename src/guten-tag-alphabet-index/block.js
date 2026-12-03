@@ -11,6 +11,8 @@
 
 import '../editor.css';
 
+import '../../assets/scss/_icons.scss';
+
 import Select from '../components/tag-groups-select';
 import TagGroupsServerSideRender from '../components/tag-groups-render';
 
@@ -624,6 +626,13 @@ class editFunction extends Component {
           </PanelBody>
 
           <PanelBody title={__('Advanced Styling')} initialOpen={false}>
+            <ToggleControl
+              label={__('Show term icons', 'tag-groups')}
+              help={__('Choose icons when adding or editing terms.', 'tag-groups')}
+              checked={!!attributes.show_icons}
+              onChange={(checked) => setAttributes({ show_icons: checked ? 1 : 0 })}
+            />
+
             <div>
               <TagGroupsHelp
                 url={helpUrl}
@@ -981,6 +990,10 @@ var cmTagGroupsAlphabetBlock = registerBlockType(
         // configurable in block
         type: 'string',
         default: '',
+      },
+      show_icons: {
+        type: 'integer',
+        default: 0,
       },
       show_tag_count: {
         // configurable in block
