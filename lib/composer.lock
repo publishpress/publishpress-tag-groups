@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "244f431f4ac12276a40e301a07ba154f",
+    "content-hash": "3ee90b5f14dff7af87cb2684b4d334a0",
     "packages": [
         {
             "name": "publishpress/bundled-translations",
