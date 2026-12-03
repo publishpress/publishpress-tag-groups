@@ -38,6 +38,10 @@ if (!class_exists('TagGroups_Image_Field')) {
          */
         public static function register($taxonomy)
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_images', 1)) {
+                return;
+            }
+
             if (empty(self::$taxonomies)) {
                 add_action('admin_enqueue_scripts', array( __CLASS__, 'enqueue_media' ));
             }
@@ -103,6 +107,10 @@ if (!class_exists('TagGroups_Image_Field')) {
          */
         public static function save($term_id)
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_images', 1)) {
+                return;
+            }
+
             if (!isset($_POST[ self::NONCE_NAME ], $_POST['tag_groups_image'])) {
                 return;
             }

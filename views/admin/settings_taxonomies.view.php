@@ -17,6 +17,16 @@
         <label for="tg_enable_groups"><?php _e('Enable Groups feature', 'tag-groups') ?></label>
       </p>
       <p><?php _e('Disable this option to hide the Tag Group Admin screens in the WordPress admin.', 'tag-groups') ?></p>
+      <p>
+        <input id="tg_enable_icons" type="checkbox" name="tag_group_enable_icons" autocomplete="off" value="1" aria-describedby="tg_enable_icons_description" <?php checked($tag_group_enable_icons); ?> />
+        <label for="tg_enable_icons"><?php esc_html_e('Enable Icons feature', 'tag-groups'); ?></label>
+      </p>
+      <p id="tg_enable_icons_description"><?php esc_html_e('Enable icon fields for terms in the selected taxonomies and allow icons in term displays. Disabling this option keeps saved icons.', 'tag-groups'); ?></p>
+      <p>
+        <input id="tg_enable_images" type="checkbox" name="tag_group_enable_images" autocomplete="off" value="1" aria-describedby="tg_enable_images_description" <?php checked($tag_group_enable_images); ?> />
+        <label for="tg_enable_images"><?php esc_html_e('Enable Images feature', 'tag-groups'); ?></label>
+      </p>
+      <p id="tg_enable_images_description"><?php esc_html_e('Enable image fields for terms in the selected taxonomies and allow images in Image Cards displays. Disabling this option keeps saved images.', 'tag-groups'); ?></p>
       <ul>
         <p><input id="tg_advanced_options_checkbox" type="checkbox" value=1 autocomplete="off" />
           <label for="tg_advanced_options_checkbox"><?php _e('Show hierarchical taxonomies. Not all Tag Groups features will work with these taxonomies.', 'tag-groups') ?></label></p>

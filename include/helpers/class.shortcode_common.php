@@ -873,7 +873,7 @@ if (!class_exists('TagGroups_Shortcode_Common')) {
          */
         public function get_tag_icon_html($term_id)
         {
-            if (empty($this->attributes->show_icons)) {
+            if (empty($this->attributes->show_icons) || !TagGroups_Options::get_option('tag_group_enable_icons', 1)) {
                 return '';
             }
 
@@ -948,6 +948,9 @@ if (!class_exists('TagGroups_Shortcode_Common')) {
             }
 
             $tag_style = sanitize_key($this->attributes->tag_style);
+            if ('image-cards' === $tag_style && !TagGroups_Options::get_option('tag_group_enable_images', 1)) {
+                return;
+            }
 
             if (in_array($tag_style, array( 'label-maker', 'heat', 'count-pills', 'image-cards' ), true)) {
                 $this->attributes->div_class .= ' tag-groups-style-' . $tag_style;
@@ -961,7 +964,7 @@ if (!class_exists('TagGroups_Shortcode_Common')) {
          */
         public function prime_tag_style_caches()
         {
-            if (empty($this->attributes->tag_style) || 'image-cards' !== $this->attributes->tag_style || empty($this->tags) || !is_array($this->tags)) {
+            if (empty($this->attributes->tag_style) || 'image-cards' !== $this->attributes->tag_style || empty($this->tags) || !is_array($this->tags) || !TagGroups_Options::get_option('tag_group_enable_images', 1)) {
                 return;
             }
 
@@ -995,6 +998,10 @@ if (!class_exists('TagGroups_Shortcode_Common')) {
             }
 
             if ('image-cards' === $this->attributes->tag_style) {
+                if (!TagGroups_Options::get_option('tag_group_enable_images', 1)) {
+                    return $markup;
+                }
+
                 $image = $term_id ? TagGroups_Term_Image::get_html($term_id) : '';
                 if ('' === $image) {
                     $markup['class'] = ' tag-groups-card-no-image';
