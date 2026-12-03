@@ -60,6 +60,7 @@ function chatty_mango_tag_groups_editor_assets()
         'siteLang'          => '',  // for future use
         'pluginUrl'         => TAG_GROUPS_PLUGIN_URL,
         'hasPremium'        => TagGroups_Utilities::is_premium_plan(),
+        'groupsEnabled'     => (bool) TagGroups_Options::get_option('tag_group_enable_groups', 1),
         'serverSideRender'  => $server_side_render,
         'collapsible'       => TagGroups_Options::get_option('tag_group_collapsible', 0),
         'mouseover'         => TagGroups_Options::get_option('tag_group_mouseover', 0),

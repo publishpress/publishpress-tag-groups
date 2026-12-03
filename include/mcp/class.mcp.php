@@ -32,6 +32,10 @@ class TagGroups_Mcp
 
     public static function allowed($scope, $write = false, $id = null)
     {
+        if ($write && in_array($scope, array('groups', 'tags', 'posts'), true) && !TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+            return false;
+        }
+
         if (!get_current_user_id() || ($write && defined('TAG_GROUPS_REST_API_EDITABLE') && !TAG_GROUPS_REST_API_EDITABLE)) {
             return false;
         }

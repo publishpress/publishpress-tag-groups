@@ -26,6 +26,10 @@ if (! class_exists('TagGroups_Term_Save_Handlers')) {
        */
         public static function save_term_group_without_tag_info($term_id)
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                return;
+            }
+
 
           // next lines to prevent infinite loops when the hook edit_term is called again from the function wp_update_term
             global $tg_update_edit_term_group_called;
@@ -47,6 +51,10 @@ if (! class_exists('TagGroups_Term_Save_Handlers')) {
        */
         public static function save_term_group_with_tag_info($term_id)
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                return;
+            }
+
 
           // next lines to prevent infinite loops when the hook edit_term is called again from the function wp_update_term
             global $tg_update_edit_term_group_called;
@@ -191,6 +199,10 @@ if (! class_exists('TagGroups_Term_Save_Handlers')) {
        */
         public static function save_term_group($term_id)
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                return;
+            }
+
 
             global $tg_update_edit_term_group_called;
             $screen = get_current_screen();
@@ -234,6 +246,10 @@ if (! class_exists('TagGroups_Term_Save_Handlers')) {
        */
         public static function maybe_copy_term_group_to_translation($term_id)
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                return;
+            }
+
 
           /**
            * Check if WPML is available
