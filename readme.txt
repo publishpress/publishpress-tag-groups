@@ -126,7 +126,7 @@ Please use one of the shortcodes or Gutenberg blocks that come with the PublishP
 
 == Changelog ==
 
-= [3.0.3] - 07 December, 2026 =
+= [3.0.4] - 07 December, 2026 =
 
 - Fixed: Icon problems on Tags screen, #394
 - Fixed: Dropdowns in Gutenberg all have blue entry mark, #397
