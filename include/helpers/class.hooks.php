@@ -119,7 +119,7 @@ if (!class_exists('TagGroups_Hooks')) {
              * After a term has been edited, we need to refresh some transients
              */
             add_action('edited_term', array( 'TagGroups_Transients', 'clear_transients_for_frontend_features' ), 20);
-            if (TagGroups_Options::get_option('tag_group_multilingual_sync_groups', 1)) {
+            if (TagGroups_Options::get_option('tag_group_enable_groups', 1) && TagGroups_Options::get_option('tag_group_multilingual_sync_groups', 1)) {
                 /**
                  * After a term has beend edited, we may have to sync the groups of all translations
                  */
@@ -199,33 +199,35 @@ if (!class_exists('TagGroups_Hooks')) {
             if (current_user_can($tag_group_role_edit_tags)) {
                 $this->user_can_tag_group_role_edit_tags($enabled_taxonomies);
             }
-            /**
-             * extra columns on tags page
-             */
-            foreach ($enabled_taxonomies as $taxonomy) {
-                add_filter("manage_edit-{$taxonomy}_columns", array( 'TagGroups_Admin', 'add_taxonomy_columns' ));
+            if (TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                /**
+                 * extra columns on tags page
+                 */
+                foreach ($enabled_taxonomies as $taxonomy) {
+                    add_filter("manage_edit-{$taxonomy}_columns", array( 'TagGroups_Admin', 'add_taxonomy_columns' ));
+                    add_filter(
+                        "manage_{$taxonomy}_custom_column",
+                        array( 'TagGroups_Admin', 'add_taxonomy_column_content' ),
+                        10,
+                        3
+                    );
+                }
+                add_action('admin_head', array( 'TagGroups_Admin', 'add_tag_page_styling' ));
+                /**
+                 * sorting on tags page
+                 */
                 add_filter(
-                    "manage_{$taxonomy}_custom_column",
-                    array( 'TagGroups_Admin', 'add_taxonomy_column_content' ),
+                    'terms_clauses',
+                    array( 'TagGroups_Admin', 'sort_taxonomy_columns' ),
                     10,
                     3
                 );
+                /**
+                 * filtering on tags page
+                 */
+                add_action('load-edit-tags.php', array( 'TagGroups_Admin', 'do_filter_tags' ));
+                add_action('admin_footer-edit-tags.php', array( 'TagGroups_Admin', 'filter_admin_footer' ));
             }
-            add_action('admin_head', array( 'TagGroups_Admin', 'add_tag_page_styling' ));
-            /**
-             * sorting on tags page
-             */
-            add_filter(
-                'terms_clauses',
-                array( 'TagGroups_Admin', 'sort_taxonomy_columns' ),
-                10,
-                3
-            );
-            /**
-             * filtering on tags page
-             */
-            add_action('load-edit-tags.php', array( 'TagGroups_Admin', 'do_filter_tags' ));
-            add_action('admin_footer-edit-tags.php', array( 'TagGroups_Admin', 'filter_admin_footer' ));
             /**
              * Process data submitted from settings forms
              */
@@ -234,7 +236,7 @@ if (!class_exists('TagGroups_Hooks')) {
              * Process data submitted from setup wizard forms
              */
             add_action('in_admin_header', array( 'TagGroups_Setup_Wizard', 'settings_page_actions_wizard' ));
-            if (current_user_can($tag_group_role_edit_groups)) {
+            if (TagGroups_Options::get_option('tag_group_enable_groups', 1) && current_user_can($tag_group_role_edit_groups)) {
                 $this->user_can_tag_group_role_edit_groups();
             }
             /**
@@ -244,8 +246,10 @@ if (!class_exists('TagGroups_Hooks')) {
             /**
              * Add post filter
              */
-            add_action('restrict_manage_posts', array( 'TagGroups_Admin', 'add_post_filter' ));
-            add_filter('parse_query', array( 'TagGroups_Admin', 'apply_post_filter' ));
+            if (TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                add_action('restrict_manage_posts', array( 'TagGroups_Admin', 'add_post_filter' ));
+                add_filter('parse_query', array( 'TagGroups_Admin', 'apply_post_filter' ));
+            }
             /**
              * Register Ajax handler for development feed
              */
@@ -257,7 +261,9 @@ if (!class_exists('TagGroups_Hooks')) {
             /**
              * Add fall-back button to reset the group filter for tags
              */
-            add_filter('admin_footer_text', array( 'TagGroups_Admin', 'add_admin_footer_text' ), 100);
+            if (TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                add_filter('admin_footer_text', array( 'TagGroups_Admin', 'add_admin_footer_text' ), 100);
+            }
 
             /**
              * Add the PublishPress footer to Tag Groups admin pages.
@@ -278,6 +284,15 @@ if (!class_exists('TagGroups_Hooks')) {
          */
         private function user_can_tag_group_role_edit_tags($enabled_taxonomies)
         {
+            // Icons and images are independent of the Groups feature.
+            foreach ($enabled_taxonomies as $taxonomy) {
+                TagGroups_Image_Field::register($taxonomy);
+                TagGroups_Icon_Field::register($taxonomy);
+            }
+            if (!TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                return;
+            }
+
             /**
              * Add group menus when creating and editing tags
              */
@@ -285,15 +300,6 @@ if (!class_exists('TagGroups_Hooks')) {
                 add_action("{$taxonomy}_edit_form_fields", array( 'TagGroups_Admin', 'render_edit_tag_menu' ));
                 add_action("{$taxonomy}_add_form_fields", array( 'TagGroups_Admin', 'render_new_tag_menu' ));
               
-                /**
-                 * Image picker for tags (Image Cards tag style)
-                 */
-                TagGroups_Image_Field::register($taxonomy);
-              
-                /**
-                 * Icon picker for tags
-                 */
-                TagGroups_Icon_Field::register($taxonomy);
                 add_filter(
                     "{$taxonomy}_row_actions",
                     array( 'TagGroups_Admin', 'expand_quick_edit_link' ),

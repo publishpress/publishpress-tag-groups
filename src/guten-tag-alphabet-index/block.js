@@ -58,6 +58,7 @@ const {
   siteLang,
   pluginUrl,
   hasPremium,
+  groupsEnabled = true,
   serverSideRender,
   gutenbergSettings,
 } = ChattyMangoTagGroupsGlobal;
@@ -538,6 +539,7 @@ class editFunction extends Component {
             />
           </PanelBody>
 
+          {groupsEnabled && (
           <PanelBody title={__('Groups')} initialOpen={false}>
             <TagGroupsHelp
               url={helpUrl}
@@ -574,6 +576,7 @@ class editFunction extends Component {
               removeSelected={true}
             />
           </PanelBody>
+          )}
 
           <PanelBody title={__('Columns')} initialOpen={false}>
             <TagGroupsHelp

@@ -70,6 +70,7 @@ const {
   siteLang,
   pluginUrl,
   hasPremium,
+  groupsEnabled = true,
   serverSideRender,
   gutenbergSettings,
 } = ChattyMangoTagGroupsGlobal;
@@ -571,7 +572,7 @@ class tagGroupsAccordionCloudParameters extends Component {
               placeholder={__('Write here or leave empty.')}
               onChange={(link_append) => setAttributes({ link_append })}
             />
-            {hasPremium && (
+            {groupsEnabled && hasPremium && (
               <div>
                 <TagGroupsHelp
                   url={helpUrl}
@@ -608,6 +609,7 @@ class tagGroupsAccordionCloudParameters extends Component {
             />
           </PanelBody>
 
+          {groupsEnabled && (
           <PanelBody title={__('Groups and Panels')} initialOpen={false}>
             <TagGroupsHelp
               url={helpUrl}
@@ -801,6 +803,7 @@ class tagGroupsAccordionCloudParameters extends Component {
               options={this.state.posts}
             />
           </PanelBody>
+          )}
 
           <PanelBody title={__('Search Panel')} initialOpen={false}>
             <ToggleControl

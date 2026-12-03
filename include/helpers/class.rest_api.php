@@ -935,6 +935,10 @@ if (!class_exists('TagGroups_REST_API')) {
          */
         public static function current_user_can_edit_groups()
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                return false;
+            }
+
             /**
              * editable REST API is opt-in
              */
@@ -963,6 +967,10 @@ if (!class_exists('TagGroups_REST_API')) {
          */
         public static function current_user_can_edit_tags()
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                return false;
+            }
+
             /**
              * editable REST API is opt-in
              */

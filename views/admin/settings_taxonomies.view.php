@@ -16,7 +16,7 @@
         <input id="tg_enable_groups" type="checkbox" name="tag_group_enable_groups" autocomplete="off" value="1" <?php checked($tag_group_enable_groups); ?> />
         <label for="tg_enable_groups"><?php _e('Enable Groups feature', 'tag-groups') ?></label>
       </p>
-      <p><?php _e('Disable this option to hide the Tag Group Admin screens in the WordPress admin.', 'tag-groups') ?></p>
+      <p><?php _e('Disable this option to hide group controls in the WordPress admin and block editor and stop new group assignments. Saved groups and published displays are preserved.', 'tag-groups') ?></p>
       <p>
         <input id="tg_enable_icons" type="checkbox" name="tag_group_enable_icons" autocomplete="off" value="1" aria-describedby="tg_enable_icons_description" <?php checked($tag_group_enable_icons); ?> />
         <label for="tg_enable_icons"><?php esc_html_e('Enable Icons feature', 'tag-groups'); ?></label>

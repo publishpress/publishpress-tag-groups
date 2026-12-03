@@ -73,6 +73,7 @@ const {
   siteLang,
   pluginUrl,
   hasPremium,
+  groupsEnabled = true,
   serverSideRender,
   gutenbergSettings,
 } = ChattyMangoTagGroupsGlobal;
@@ -570,7 +571,7 @@ class tagGroupsTabbedCloudParameters extends Component {
               placeholder={__('Write here or leave empty.')}
               onChange={(link_append) => setAttributes({ link_append })}
             />
-            {hasPremium && (
+            {groupsEnabled && hasPremium && (
               <div>
                 <TagGroupsHelp
                   url={helpUrl}
@@ -607,6 +608,7 @@ class tagGroupsTabbedCloudParameters extends Component {
             />
           </PanelBody>
 
+          {groupsEnabled && (
           <PanelBody title={__('Groups and Tabs')} initialOpen={false}>
             <TagGroupsHelp
               url={helpUrl}
@@ -780,6 +782,7 @@ class tagGroupsTabbedCloudParameters extends Component {
               options={this.state.posts}
             />
           </PanelBody>
+          )}
 
           <PanelBody title={__('Search Panel')} initialOpen={false}>
             <ToggleControl

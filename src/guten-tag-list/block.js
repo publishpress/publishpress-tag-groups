@@ -60,6 +60,7 @@ const {
   siteLang,
   pluginUrl,
   hasPremium,
+  groupsEnabled = true,
   serverSideRender,
   gutenbergSettings,
 } = ChattyMangoTagGroupsGlobal;
@@ -488,7 +489,7 @@ class editFunction extends Component {
               placeholder={__('Write here or leave empty.')}
               onChange={(link_append) => setAttributes({ link_append })}
             />
-            {hasPremium && (
+            {groupsEnabled && hasPremium && (
               <div>
                 <TagGroupsHelp
                   url={helpUrl}
@@ -525,6 +526,7 @@ class editFunction extends Component {
             />
           </PanelBody>
 
+          {groupsEnabled && (
           <PanelBody title={__('Groups')} initialOpen={false}>
             <TagGroupsHelp
               url={helpUrl}
@@ -610,6 +612,7 @@ class editFunction extends Component {
               options={this.state.posts}
             />
           </PanelBody>
+          )}
 
           <PanelBody title={__('Columns')} initialOpen={false}>
             <TagGroupsHelp
@@ -647,18 +650,22 @@ class editFunction extends Component {
                   placeholder={__('Write here or leave empty.')}
                   onChange={(column_gap) => setAttributes({ column_gap })}
                 />
-                <TagGroupsHelp
-                  url={helpUrl}
-                  product={this.helpProduct}
-                  feature={this.helpFeature}
-                  siteLang={siteLang}
-                  topic='keep_together'
-                />
-                <ToggleControl
-                  label={__('Avoid breaking groups across columns')}
-                  checked={keep_together}
-                  onChange={() => toggleOptionKeepTogether(this)}
-                />
+                  {groupsEnabled && (
+                    <Fragment>
+                      <TagGroupsHelp
+                        url={helpUrl}
+                        product={this.helpProduct}
+                        feature={this.helpFeature}
+                        siteLang={siteLang}
+                        topic='keep_together'
+                      />
+                      <ToggleControl
+                        label={__('Avoid breaking groups across columns')}
+                        checked={keep_together}
+                        onChange={() => toggleOptionKeepTogether(this)}
+                      />
+                    </Fragment>
+                  )}
               </div>
             )}
           </PanelBody>
