@@ -1,5 +1,16 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+[3.0.3] - 07 December, 2026
+
+- Fixed: Icon problems on Tags screen, #394
+- Fixed: Dropdowns in Gutenberg all have blue entry mark, #397
+- Fixed: Not all Groups feature disabled, #403
+- Removed: Remove outline around Tag Groups admin notices, #395
+- Update: Apply the icon field to each block, #400
+- Update: Add an option to show the letters in uppercase or lowercase in Alphabetical Tag Cloud, #401
+- Update: Allow users to enable or disable the Icons and Images feature for Tags, #402
+- Update: Adapt Free and Pro to translation delivery, #416
+
 [3.0.3] - 16 November, 2026
 
 - Fixed: Tag group widget is invisible in 3.0.2, #393
