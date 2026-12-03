@@ -1,3 +1,10 @@
+.tag-groups-letter-case-uppercase {
+	--tg-letter-case: uppercase;
+}
+.tag-groups-letter-case-lowercase {
+	--tg-letter-case: lowercase;
+}
+
 /* Letter strip for Alphabetical Tabs (letter_strip="1") */
 .tag-groups-letter-strip {
 	--tg-strip-ink: #1f1d24;
@@ -47,7 +54,7 @@
 	font-family: ui-monospace, Menlo, Consolas, monospace;
 	font-size: 0.85em;
 	font-weight: 600;
-	text-transform: uppercase;
+	text-transform: var(--tg-letter-case, uppercase);
 	text-decoration: none;
 }
 .tag-groups-letter-strip.ui-tabs .ui-tabs-nav li.ui-tabs-active {

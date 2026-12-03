@@ -6,7 +6,7 @@
  * Description: PublishPress Tag Groups allows you to organize your WordPress taxonomy terms and show them in clouds, tabs, accordions, tables, lists and much more.
  * Author: PublishPress
  * Author URI: https://publishpress.com
- * Version: 3.0.3
+ * Version: 3.0.4
  * License: GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: tag-groups
@@ -53,7 +53,7 @@ if (version_compare($wp_version, $publishpress_tag_groups_minimum_wp_version, '<
 }
 
 if (! defined('TAG_GROUPS_VERSION')) {
-    define('TAG_GROUPS_VERSION', '3.0.3');
+    define('TAG_GROUPS_VERSION', '3.0.4');
 }
 
 $includeFileRelativePath = '/publishpress/instance-protection/include.php';
@@ -70,6 +70,51 @@ if (class_exists('PublishPressInstanceProtection\Config')) {
     $pluginCheckerConfig->pluginFolder = 'tag-groups';
     $pluginChecker = new PublishPressInstanceProtection\InstanceChecker($pluginCheckerConfig);
 }
+
+// Opt in only for this edition and only on Tag Groups admin pages.
+add_filter('publishpress_bundled_translations_hub_notice_enabled', function ($enabled, $domain) {
+    if ('tag-groups' !== $domain || (defined('TAG_GROUPS_LOADED_BY_PRO') && TAG_GROUPS_LOADED_BY_PRO)) {
+        return $enabled;
+    }
+
+    return true;
+}, 10, 2);
+
+add_filter('publishpress_bundled_translations_hub_notice_screens', function ($screens, $domain) {
+    if ('tag-groups' !== $domain || (defined('TAG_GROUPS_LOADED_BY_PRO') && TAG_GROUPS_LOADED_BY_PRO)) {
+        return $screens;
+    }
+
+    if (!is_array($screens)) {
+        $screens = array();
+    }
+    $screens[] = 'toplevel_page_tag-groups-settings';
+    $screens[] = 'admin_page_tag-groups-settings-first-steps';
+    $screens[] = 'admin_page_tag-groups-settings-setup-wizard';
+
+    // Derive the actual hook names, including translated menus and custom post types.
+    if (function_exists('get_plugin_page_hookname')) {
+        $pages = array(
+            array('tag-groups-settings-front-end', 'tag-groups-settings'),
+            array('tag-groups-settings-back-end', 'tag-groups-settings'),
+            array('tag-groups-settings-general', 'tag-groups-settings'),
+            array('tag-groups-settings-first-steps', ''),
+            array('tag-groups-settings-setup-wizard', ''),
+        );
+        if (class_exists('TagGroups_Taxonomy') && TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+            $postTypes = TagGroups_Taxonomy::post_types_from_taxonomies(TagGroups_Taxonomy::get_enabled_taxonomies());
+            foreach ($postTypes as $postType) {
+                $parent = 'post' === $postType ? 'edit.php' : 'edit.php?post_type=' . $postType;
+                $pages[] = array('tag-groups_' . $postType, $parent);
+            }
+        }
+        foreach ($pages as $page) {
+            $screens[] = get_plugin_page_hookname($page[0], $page[1]);
+        }
+    }
+
+    return $screens;
+}, 10, 2);
 
 $bundledTranslationsPath = '/publishpress/bundled-translations/core/include.php';
 if (file_exists(__DIR__ . '/lib/vendor' . $bundledTranslationsPath)) {

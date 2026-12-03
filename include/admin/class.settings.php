@@ -97,6 +97,8 @@ if (!class_exists('TagGroups_Settings')) {
             $enabled_taxonomies = TagGroups_Taxonomy::get_enabled_taxonomies();
             $public_taxonomies = TagGroups_Taxonomy::get_public_taxonomies();
             $tag_group_enable_groups = TagGroups_Options::get_option('tag_group_enable_groups', 1);
+            $tag_group_enable_icons = TagGroups_Options::get_option('tag_group_enable_icons', 0);
+            $tag_group_enable_images = TagGroups_Options::get_option('tag_group_enable_images', 0);
             self::add_header();
             $html = '';
             self::add_settings_help();
@@ -116,6 +118,8 @@ if (!class_exists('TagGroups_Settings')) {
                                 'public_taxonomies'  => $public_taxonomies,
                                 'enabled_taxonomies' => $enabled_taxonomies,
                                 'tag_group_enable_groups' => $tag_group_enable_groups,
+                                'tag_group_enable_icons' => $tag_group_enable_icons,
+                                'tag_group_enable_images' => $tag_group_enable_images,
                             ));
                             $view->render();
                             break;
@@ -680,6 +684,8 @@ if (!class_exists('TagGroups_Settings')) {
                     TagGroups_Taxonomy::update_enabled($taxonomies);
                     $tag_group_enable_groups = ( isset($_POST['tag_group_enable_groups']) ? 1 : 0 );
                     TagGroups_Options::update_option('tag_group_enable_groups', $tag_group_enable_groups);
+                    TagGroups_Options::update_option('tag_group_enable_icons', isset($_POST['tag_group_enable_icons']) ? 1 : 0);
+                    TagGroups_Options::update_option('tag_group_enable_images', isset($_POST['tag_group_enable_images']) ? 1 : 0);
                     TagGroups_Admin_Notice::add('success', __('Your settings have been saved.', 'tag-groups'));
                     break;
                 case 'backend':
@@ -833,7 +839,7 @@ if (!class_exists('TagGroups_Settings')) {
                 'taxonomies'      => array(
                 'title'    => __('Taxonomies', 'tag-groups'),
                 'page'     => 'tag-groups-settings',
-                'keywords' => array_merge(array_keys($public_taxonomies_names), array_values($public_taxonomies_names), array( __('tag groups', 'tag-groups') )),
+                'keywords' => array_merge(array_keys($public_taxonomies_names), array_values($public_taxonomies_names), array( __('tag groups', 'tag-groups'), __('icons', 'tag-groups'), __('images', 'tag-groups') )),
             ),
                 'shortcodes'      => array(
                 'title'    => __('Shortcodes', 'tag-groups'),

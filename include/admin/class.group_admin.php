@@ -123,6 +123,11 @@ if (!class_exists('TagGroups_Group_Admin')) {
         // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps, Squiz.Scope.MethodScope.Missing -- Legacy method naming
         static function ajax_manage_groups()
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_groups', 1)) {
+                wp_send_json_error(esc_html__('The Groups feature is disabled.', 'tag-groups'), 403);
+                return;
+            }
+
             global  $tag_group_groups ;
             /**
              * default: We allow duplicate group names if we have parents

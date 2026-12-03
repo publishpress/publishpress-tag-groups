@@ -5,6 +5,11 @@ const { __ } = wp.i18n;
  * Loading Groups
  */
 export function getGroupsFromApi(_this) {
+  const { groupsEnabled = true } = ChattyMangoTagGroupsGlobal;
+  if (!groupsEnabled) {
+    return;
+  }
+
   // retrieve the groups
   apiFetch({ path: _this.groupsEndPoint })
     .then((groups) => {

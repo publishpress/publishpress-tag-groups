@@ -93,6 +93,11 @@ if (! class_exists('TagGroups_Shortcode_Alphabetical_Index')) {
         'type' => 'string',
         'default' => '',
         ),
+        'letter_case'     => array(
+        'type' => 'string',
+        'enum' => array( 'default', 'uppercase', 'lowercase' ),
+        'default' => 'default',
+        ),
         'include_letters' => array(
         'type' => 'string',
         'default' => '',
@@ -132,6 +137,10 @@ if (! class_exists('TagGroups_Shortcode_Alphabetical_Index')) {
         'prepend' => array(
         'type' => 'string',
         'default' => '',
+        ),
+        'show_icons'     => array(
+        'type' => 'integer',
+        'default' => 0,
         ),
         'show_tag_count' => array(
         'type' => 'integer',
@@ -196,6 +205,7 @@ if (! class_exists('TagGroups_Shortcode_Alphabetical_Index')) {
             // 'hide_empty_content' => false, // doesn't make sense here
             'ignore_accents' => false,
             'include' => '',
+            'letter_case'     => 'default',
             'include_letters' => '',
             'include_terms' => '',
             'keep_together' => 1,
@@ -208,6 +218,7 @@ if (! class_exists('TagGroups_Shortcode_Alphabetical_Index')) {
             'orderby' => 'name',
             'prepend' => '',
             'remove_filters' => 1,
+            'show_icons'     => 0,
             'show_tag_count' => true,
             'smallest' => 12,
             'source' => 'shortcode',
@@ -296,10 +307,10 @@ if (! class_exists('TagGroups_Shortcode_Alphabetical_Index')) {
             foreach ($this->attributes->alphabet as $letter) {
                 $header_class_output = $this->attributes->header_class ? ' class="' . TagGroups_Shortcode_Statics::sanitize_html_classes($this->attributes->header_class) . '"' : '';
             /**
-                      * Convert to upper case only now; otherwise ß would become SS and affect all cases with S
+                      * Format the label only after grouping, so case conversion cannot change the letter keys
                       */
                   $this->html_headings[ $i ] = '<h' . $this->attributes->h_level . $header_class_output . '>'
-                  . htmlentities(mb_strtoupper($letter), ENT_QUOTES, "UTF-8")
+                  . htmlentities($this->get_alphabet_letter_label($letter), ENT_QUOTES, "UTF-8")
                   . '</h'  . $this->attributes->h_level . '>';
                 $i++;
             }
@@ -388,6 +399,7 @@ if (! class_exists('TagGroups_Shortcode_Alphabetical_Index')) {
                                  * @param string $this->shortcode_id
                                  * @return string
                                  */
+                        $this->html_tags[ $i ] .= $this->get_tag_icon_html($tag->term_id);
                         $this->html_tags[ $i ] .= apply_filters('tag_groups_cloud_tag_outer', '<span class="tag-groups-label" style="font-size:' . $font_size . 'px">' . $inner_html . '</span>', $tag->term_id, $this->shortcode_id);
                         if ('' != $append_output) {
                             $append_html = '<span class="tag-groups-append" style="font-size:' . $font_size . 'px">' . htmlentities($append_output, ENT_QUOTES, "UTF-8") . '</span>';

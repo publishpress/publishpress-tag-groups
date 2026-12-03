@@ -144,6 +144,15 @@ if (!class_exists('TagGroups_Shortcode_Tag_List')) {
             'type'    => 'integer',
             'default' => 0,
         ),
+            'letter_case'          => array(
+            'type' => 'string',
+            'enum' => array( 'default', 'uppercase', 'lowercase' ),
+            'default' => 'default',
+            ),
+            'show_icons'          => array(
+            'type'    => 'integer',
+            'default' => 0,
+        ),
             'show_tag_count'      => array(
             'type'    => 'integer',
             'default' => 1,
@@ -215,6 +224,8 @@ if (!class_exists('TagGroups_Shortcode_Tag_List')) {
                 'remove_filters'      => 1,
                 'show_not_assigned'   => false,
                 'show_all_groups'     => false,
+                'letter_case'          => 'default',
+                'show_icons'          => 0,
                 'show_tag_count'      => true,
                 'smallest'            => 12,
                 'source'              => 'shortcode',
@@ -431,6 +442,7 @@ if (!class_exists('TagGroups_Shortcode_Tag_List')) {
                          * @param string $this->shortcode_id
                          * @return string
                          */
+                        $html_tags .= $this->get_tag_icon_html($tag->term_id);
                         $html_tags .= apply_filters(
                             'tag_groups_cloud_tag_outer',
                             '<span class="tag-groups-label" style="font-size:' . $font_size . 'px">' . $inner_html . '</span>',

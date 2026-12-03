@@ -144,6 +144,11 @@ if (!class_exists('TagGroups_Shortcode_Tabs')) {
             'type'    => 'string',
             'default' => '',
         ),
+            'letter_case'            => array(
+            'type' => 'string',
+            'enum' => array( 'default', 'uppercase', 'lowercase' ),
+            'default' => 'default',
+            ),
             'show_icons'            => array(
             'type'    => 'integer',
             'default' => 0,
@@ -248,6 +253,7 @@ if (!class_exists('TagGroups_Shortcode_Tabs')) {
                 'search_panel'          => 0,
                 'search_panel_popular'  => 8,
                 'separator'             => '',
+                'letter_case'            => 'default',
                 'show_icons'            => 0,
                 'show_not_assigned'     => false,
                 'show_all_groups'       => false,

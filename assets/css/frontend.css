@@ -114,6 +114,8 @@
     white-space: normal;
     max-width: 100%;
   }
+}
+
 /* Tag icons (show_icons="1"); inline SVG from Font Awesome Free, sized to the tag text */
 .tag-groups-tag .tag-groups-icon {
   display: inline-block;
@@ -126,6 +128,13 @@
 }
 
 /* Letter strip for Alphabetical Tabs (letter_strip="1") */
+.tag-groups-letter-case-uppercase {
+  --tg-letter-case: uppercase;
+}
+.tag-groups-letter-case-lowercase {
+  --tg-letter-case: lowercase;
+}
+
 .tag-groups-letter-strip {
   --tg-strip-ink: #1f1d24;
   --tg-strip-ink-text: #ffffff;
@@ -179,7 +188,7 @@
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.85em;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: var(--tg-letter-case, uppercase);
   text-decoration: none;
 }
 
@@ -602,4 +611,34 @@
 	.tag-groups-style-image-cards .tag-groups-card-image {
 		transition: none;
 	}
+}
+/* Only explicit preferences override the display's original styling. */
+.tag-groups-letter-case-uppercase .tag-groups-label,
+.tag-groups-letter-case-uppercase .tag-groups-search-chip,
+.tag-groups-letter-case-uppercase .tag-groups-accordion-toggle,
+.tag-groups-letter-case-uppercase .cm-shuffle-box-button,
+.tag-groups-letter-case-uppercase th, .tag-groups-letter-case-uppercase.ui-tabs .ui-tabs-nav li > a, .tag-groups-letter-case-uppercase.ui-tabs .ui-tabs-nav li > span,
+.tag-groups-letter-case-uppercase > h1, .tag-groups-letter-case-uppercase > h2, .tag-groups-letter-case-uppercase > h3, .tag-groups-letter-case-uppercase > h4, .tag-groups-letter-case-uppercase > h5, .tag-groups-letter-case-uppercase > h6,
+.tag-groups-letter-case-uppercase > .tag-groups-keep-together > h1,
+.tag-groups-letter-case-uppercase > .tag-groups-keep-together > h2,
+.tag-groups-letter-case-uppercase > .tag-groups-keep-together > h3,
+.tag-groups-letter-case-uppercase > .tag-groups-keep-together > h4,
+.tag-groups-letter-case-uppercase > .tag-groups-keep-together > h5,
+.tag-groups-letter-case-uppercase > .tag-groups-keep-together > h6 {
+  text-transform: uppercase;
+}
+
+.tag-groups-letter-case-lowercase .tag-groups-label,
+.tag-groups-letter-case-lowercase .tag-groups-search-chip,
+.tag-groups-letter-case-lowercase .tag-groups-accordion-toggle,
+.tag-groups-letter-case-lowercase .cm-shuffle-box-button,
+.tag-groups-letter-case-lowercase th, .tag-groups-letter-case-lowercase.ui-tabs .ui-tabs-nav li > a, .tag-groups-letter-case-lowercase.ui-tabs .ui-tabs-nav li > span,
+.tag-groups-letter-case-lowercase > h1, .tag-groups-letter-case-lowercase > h2, .tag-groups-letter-case-lowercase > h3, .tag-groups-letter-case-lowercase > h4, .tag-groups-letter-case-lowercase > h5, .tag-groups-letter-case-lowercase > h6,
+.tag-groups-letter-case-lowercase > .tag-groups-keep-together > h1,
+.tag-groups-letter-case-lowercase > .tag-groups-keep-together > h2,
+.tag-groups-letter-case-lowercase > .tag-groups-keep-together > h3,
+.tag-groups-letter-case-lowercase > .tag-groups-keep-together > h4,
+.tag-groups-letter-case-lowercase > .tag-groups-keep-together > h5,
+.tag-groups-letter-case-lowercase > .tag-groups-keep-together > h6 {
+  text-transform: lowercase;
 }

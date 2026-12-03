@@ -11,6 +11,10 @@
 
 import '../editor.css';
 
+import '../../assets/scss/_text-case.scss';
+
+import '../../assets/scss/_icons.scss';
+
 import '../../assets/scss/_letter-strip.scss';
 
 import Select from '../components/tag-groups-select';
@@ -52,7 +56,7 @@ const { createBlock, registerBlockType } = wp.blocks;
 
 const { InspectorControls, PlainText } = wp.editor;
 
-const { PanelBody, ToggleControl, RangeControl } = wp.components;
+const { PanelBody, ToggleControl, RangeControl, SelectControl } = wp.components;
 
 const { Component, Fragment } = wp.element;
 
@@ -61,6 +65,7 @@ const {
   siteLang,
   pluginUrl,
   hasPremium,
+  groupsEnabled = true,
   serverSideRender,
   gutenbergSettings,
 } = ChattyMangoTagGroupsGlobal;
@@ -712,6 +717,7 @@ class tagGroupsAlphabeticalCloudParameters extends Component {
             )}
           </PanelBody>
 
+          {groupsEnabled && (
           <PanelBody title={__('Groups')} initialOpen={false}>
             <TagGroupsHelp
               url={helpUrl}
@@ -748,8 +754,28 @@ class tagGroupsAlphabeticalCloudParameters extends Component {
               removeSelected={true}
             />
           </PanelBody>
+          )}
 
           <PanelBody title={__('Advanced Styling')} initialOpen={false}>
+            <SelectControl
+              label={__('Text case', 'tag-groups')}
+              help={__('Applies to term names, group headings and alphabet letters.', 'tag-groups')}
+              value={attributes.letter_case || 'default'}
+              options={[
+                { label: __('Default', 'tag-groups'), value: 'default' },
+                { label: __('Uppercase', 'tag-groups'), value: 'uppercase' },
+                { label: __('Lowercase', 'tag-groups'), value: 'lowercase' },
+              ]}
+              onChange={(letter_case) => setAttributes({ letter_case })}
+            />
+
+            <ToggleControl
+              label={__('Show term icons', 'tag-groups')}
+              help={__('Choose icons when adding or editing terms.', 'tag-groups')}
+              checked={!!attributes.show_icons}
+              onChange={(checked) => setAttributes({ show_icons: checked ? 1 : 0 })}
+            />
+
             <div>
               <TagGroupsHelp
                 url={helpUrl}
@@ -1032,6 +1058,11 @@ var cmTagGroupsAlphabetBlock = registerBlockType(
         type: 'string',
         default: '',
       },
+      letter_case: {
+        type: 'string',
+        enum: ['default', 'uppercase', 'lowercase'],
+        default: 'default',
+      },
       include_letters: {
         // only in shortcode
         type: 'string',
@@ -1096,6 +1127,10 @@ var cmTagGroupsAlphabetBlock = registerBlockType(
         // configurable in block
         type: 'string',
         default: '',
+      },
+      show_icons: {
+        type: 'integer',
+        default: 0,
       },
       show_tag_count: {
         // configurable in block

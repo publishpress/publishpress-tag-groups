@@ -3,7 +3,7 @@ Contributors: stevejburge, andergmartins, olatechpro, ojopaul
 Tags: tags, tag cloud, accordion, taxonomy
 Requires at least: 4.9
 Tested up to: 7.1
-Stable tag: 3.0.3
+Stable tag: 3.0.4
 Requires PHP: 8.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
@@ -126,11 +126,22 @@ Please use one of the shortcodes or Gutenberg blocks that come with the PublishP
 
 == Changelog ==
 
-[3.0.3] - 16 November, 2026
+= [3.0.3] - 07 December, 2026 =
+
+- Fixed: Icon problems on Tags screen, #394
+- Fixed: Dropdowns in Gutenberg all have blue entry mark, #397
+- Fixed: Not all Groups feature disabled, #403
+- Removed: Remove outline around Tag Groups admin notices, #395
+- Update: Apply the icon field to each block, #400
+- Update: Add an option to show the letters in uppercase or lowercase in Alphabetical Tag Cloud, #401
+- Update: Allow users to enable or disable the Icons and Images feature for Tags, #402
+- Update: Adapt Free and Pro to translation delivery, #416
+
+= [3.0.3] - 16 November, 2026 =
 
 - Fixed: Tag group widget is invisible in 3.0.2, #393
 
-[3.0.2] - 12 November, 2026
+= [3.0.2] - 12 November, 2026 =
 
 - Added: Private AI actions for Tag Groups settings, group management and permission-checked memberships.
 - Added: Add Image Cards tag style with a tag image field, #359⁠
@@ -145,21 +156,21 @@ Please use one of the shortcodes or Gutenberg blocks that come with the PublishP
 - Update: Require PHP 8.2, #391
 - Fixed: Accessibility fixes for VPAT 2.5 (WCAG 2.2 AA), #365⁠
 
-[3.0.1] - 09 November, 2026
+= [3.0.1] - 09 November, 2026 =
 
 - Fixed: escape column gap shortcode attributes, #370
 - Fixed: escape shortcode separators centrally after decoding to prevent stored XSS, #369
 
-[3.0.0] - 05 October, 2026
+= [3.0.0] - 05 October, 2026 =
 
 - Rebrand: Move Tag Groups to PublishPress
 
-[2.2.2] - 17 August, 2026
+= [2.2.2] - 17 August, 2026 =
 
 - Fixed: Gutenberg block is broken, #313
 - Fixed: Gutenberg settings have broken formatting, #308
 
-[2.2.1] - 22 July, 2026
+= [2.2.1] - 22 July, 2026 =
 
 - Fixed: Missing Gutenberg build assets cause editor 404s, #291
 - Fixed: Stored Shortcode Attribute at include/shortcodes/class.shortcode_info, #289

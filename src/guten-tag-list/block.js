@@ -11,6 +11,10 @@
 
 import '../editor.css';
 
+import '../../assets/scss/_text-case.scss';
+
+import '../../assets/scss/_icons.scss';
+
 import Select from '../components/tag-groups-select';
 import TagGroupsServerSideRender from '../components/tag-groups-render';
 
@@ -56,6 +60,7 @@ const {
   siteLang,
   pluginUrl,
   hasPremium,
+  groupsEnabled = true,
   serverSideRender,
   gutenbergSettings,
 } = ChattyMangoTagGroupsGlobal;
@@ -484,7 +489,7 @@ class editFunction extends Component {
               placeholder={__('Write here or leave empty.')}
               onChange={(link_append) => setAttributes({ link_append })}
             />
-            {hasPremium && (
+            {groupsEnabled && hasPremium && (
               <div>
                 <TagGroupsHelp
                   url={helpUrl}
@@ -521,6 +526,7 @@ class editFunction extends Component {
             />
           </PanelBody>
 
+          {groupsEnabled && (
           <PanelBody title={__('Groups')} initialOpen={false}>
             <TagGroupsHelp
               url={helpUrl}
@@ -606,6 +612,7 @@ class editFunction extends Component {
               options={this.state.posts}
             />
           </PanelBody>
+          )}
 
           <PanelBody title={__('Columns')} initialOpen={false}>
             <TagGroupsHelp
@@ -643,23 +650,46 @@ class editFunction extends Component {
                   placeholder={__('Write here or leave empty.')}
                   onChange={(column_gap) => setAttributes({ column_gap })}
                 />
-                <TagGroupsHelp
-                  url={helpUrl}
-                  product={this.helpProduct}
-                  feature={this.helpFeature}
-                  siteLang={siteLang}
-                  topic='keep_together'
-                />
-                <ToggleControl
-                  label={__('Avoid breaking groups across columns')}
-                  checked={keep_together}
-                  onChange={() => toggleOptionKeepTogether(this)}
-                />
+                  {groupsEnabled && (
+                    <Fragment>
+                      <TagGroupsHelp
+                        url={helpUrl}
+                        product={this.helpProduct}
+                        feature={this.helpFeature}
+                        siteLang={siteLang}
+                        topic='keep_together'
+                      />
+                      <ToggleControl
+                        label={__('Avoid breaking groups across columns')}
+                        checked={keep_together}
+                        onChange={() => toggleOptionKeepTogether(this)}
+                      />
+                    </Fragment>
+                  )}
               </div>
             )}
           </PanelBody>
 
           <PanelBody title={__('Advanced Styling')} initialOpen={false}>
+            <SelectControl
+              label={__('Text case', 'tag-groups')}
+              help={__('Applies to term names, group headings and alphabet letters.', 'tag-groups')}
+              value={attributes.letter_case || 'default'}
+              options={[
+                { label: __('Default', 'tag-groups'), value: 'default' },
+                { label: __('Uppercase', 'tag-groups'), value: 'uppercase' },
+                { label: __('Lowercase', 'tag-groups'), value: 'lowercase' },
+              ]}
+              onChange={(letter_case) => setAttributes({ letter_case })}
+            />
+
+            <ToggleControl
+              label={__('Show term icons', 'tag-groups')}
+              help={__('Choose icons when adding or editing terms.', 'tag-groups')}
+              checked={!!attributes.show_icons}
+              onChange={(checked) => setAttributes({ show_icons: checked ? 1 : 0 })}
+            />
+
             <div>
               <TagGroupsHelp
                 url={helpUrl}
@@ -1032,6 +1062,15 @@ var cmTagGroupsTabsBlock = registerBlockType(
       },
       show_all_groups: {
         // only in shortcode
+        type: 'integer',
+        default: 0,
+      },
+      letter_case: {
+        type: 'string',
+        enum: ['default', 'uppercase', 'lowercase'],
+        default: 'default',
+      },
+      show_icons: {
         type: 'integer',
         default: 0,
       },
