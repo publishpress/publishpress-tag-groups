@@ -33,6 +33,10 @@ if (!class_exists('TagGroups_Icon_Field')) {
          */
         public static function register($taxonomy)
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_icons', 1)) {
+                return;
+            }
+
             add_action("{$taxonomy}_add_form_fields", array( __CLASS__, 'render_add_field' ), 20);
             add_action("{$taxonomy}_edit_form_fields", array( __CLASS__, 'render_edit_field' ), 20);
             add_action("created_{$taxonomy}", array( __CLASS__, 'save' ));
@@ -73,6 +77,10 @@ if (!class_exists('TagGroups_Icon_Field')) {
          */
         public static function save($term_id)
         {
+            if (!TagGroups_Options::get_option('tag_group_enable_icons', 1)) {
+                return;
+            }
+
             if (!isset($_POST[ self::NONCE_NAME ], $_POST['tag_groups_icon'])) {
                 return;
             }
