@@ -133,6 +133,10 @@ if (! class_exists('TagGroups_Shortcode_Alphabetical_Index')) {
         'type' => 'string',
         'default' => '',
         ),
+        'show_icons'     => array(
+        'type' => 'integer',
+        'default' => 0,
+        ),
         'show_tag_count' => array(
         'type' => 'integer',
         'default' => 1,
@@ -208,6 +212,7 @@ if (! class_exists('TagGroups_Shortcode_Alphabetical_Index')) {
             'orderby' => 'name',
             'prepend' => '',
             'remove_filters' => 1,
+            'show_icons'     => 0,
             'show_tag_count' => true,
             'smallest' => 12,
             'source' => 'shortcode',
@@ -388,6 +393,7 @@ if (! class_exists('TagGroups_Shortcode_Alphabetical_Index')) {
                                  * @param string $this->shortcode_id
                                  * @return string
                                  */
+                        $this->html_tags[ $i ] .= $this->get_tag_icon_html($tag->term_id);
                         $this->html_tags[ $i ] .= apply_filters('tag_groups_cloud_tag_outer', '<span class="tag-groups-label" style="font-size:' . $font_size . 'px">' . $inner_html . '</span>', $tag->term_id, $this->shortcode_id);
                         if ('' != $append_output) {
                             $append_html = '<span class="tag-groups-append" style="font-size:' . $font_size . 'px">' . htmlentities($append_output, ENT_QUOTES, "UTF-8") . '</span>';
