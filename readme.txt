@@ -2,7 +2,7 @@
 Contributors: stevejburge, andergmartins, olatechpro, ojopaul
 Tags: tags, tag cloud, accordion, taxonomy
 Requires at least: 4.9
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 3.0.4
 Requires PHP: 8.2
 License: GPLv3
