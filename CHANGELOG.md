@@ -1,5 +1,11 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+[3.0.5] - 14 December, 2026
+
+* Fixed: Links in term descriptions are corrupted on save with WordPress 7.2, #441
+* Update: Disable the Hub translation notices #438
+* Update: use the shared Hub license screen, #446
+
 [3.0.4] - 07 December, 2026
 
 - Fixed: Icon problems on Tags screen, #394
