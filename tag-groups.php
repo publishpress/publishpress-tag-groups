@@ -6,7 +6,7 @@
  * Description: PublishPress Tag Groups allows you to organize your WordPress taxonomy terms and show them in clouds, tabs, accordions, tables, lists and much more.
  * Author: PublishPress
  * Author URI: https://publishpress.com
- * Version: 3.0.4
+ * Version: 3.0.5
  * License: GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: tag-groups
@@ -53,7 +53,7 @@ if (version_compare($wp_version, $publishpress_tag_groups_minimum_wp_version, '<
 }
 
 if (! defined('TAG_GROUPS_VERSION')) {
-    define('TAG_GROUPS_VERSION', '3.0.4');
+    define('TAG_GROUPS_VERSION', '3.0.5');
 }
 
 $includeFileRelativePath = '/publishpress/instance-protection/include.php';
@@ -70,15 +70,6 @@ if (class_exists('PublishPressInstanceProtection\Config')) {
     $pluginCheckerConfig->pluginFolder = 'tag-groups';
     $pluginChecker = new PublishPressInstanceProtection\InstanceChecker($pluginCheckerConfig);
 }
-
-// Opt in only for this edition and only on Tag Groups admin pages.
-add_filter('publishpress_bundled_translations_hub_notice_enabled', function ($enabled, $domain) {
-    if ('tag-groups' !== $domain || (defined('TAG_GROUPS_LOADED_BY_PRO') && TAG_GROUPS_LOADED_BY_PRO)) {
-        return $enabled;
-    }
-
-    return true;
-}, 10, 2);
 
 add_filter('publishpress_bundled_translations_hub_notice_screens', function ($screens, $domain) {
     if ('tag-groups' !== $domain || (defined('TAG_GROUPS_LOADED_BY_PRO') && TAG_GROUPS_LOADED_BY_PRO)) {

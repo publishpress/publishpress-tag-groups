@@ -3,7 +3,7 @@ Contributors: stevejburge, andergmartins, olatechpro, ojopaul
 Tags: tags, tag cloud, accordion, taxonomy
 Requires at least: 4.9
 Tested up to: 7.2
-Stable tag: 3.0.4
+Stable tag: 3.0.5
 Requires PHP: 8.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
@@ -125,6 +125,12 @@ Please use one of the shortcodes or Gutenberg blocks that come with the PublishP
 
 
 == Changelog ==
+
+= [3.0.5] - 14 December, 2026 =
+
+* Fixed: Links in term descriptions are corrupted on save with WordPress 7.2, #441
+* Update: Disable the Hub translation notices #438
+* Update: use the shared Hub license screen, #446
 
 = [3.0.4] - 07 December, 2026 =
 
