@@ -71,15 +71,6 @@ if (class_exists('PublishPressInstanceProtection\Config')) {
     $pluginChecker = new PublishPressInstanceProtection\InstanceChecker($pluginCheckerConfig);
 }
 
-// Opt in only for this edition and only on Tag Groups admin pages.
-add_filter('publishpress_bundled_translations_hub_notice_enabled', function ($enabled, $domain) {
-    if ('tag-groups' !== $domain || (defined('TAG_GROUPS_LOADED_BY_PRO') && TAG_GROUPS_LOADED_BY_PRO)) {
-        return $enabled;
-    }
-
-    return true;
-}, 10, 2);
-
 add_filter('publishpress_bundled_translations_hub_notice_screens', function ($screens, $domain) {
     if ('tag-groups' !== $domain || (defined('TAG_GROUPS_LOADED_BY_PRO') && TAG_GROUPS_LOADED_BY_PRO)) {
         return $screens;
