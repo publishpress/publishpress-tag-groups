@@ -123,7 +123,7 @@ if (! class_exists('TagGroups_Term_Save_Handlers')) {
                 /*
                        * Keep HTML that is allowed for posts - just in case a 3rd party plugin needs it
                          */
-                        $args['description'] = wp_kses_post($_POST['description']);
+                        $args['description'] = wp_slash(wp_kses_post(wp_unslash($_POST['description'])));
                 }
             }
 
